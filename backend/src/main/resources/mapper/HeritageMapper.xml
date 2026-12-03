@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.jianwei.feiyi.mapper.HeritageMapper">
+
+    <sql id="columns">
+        id, title, category, region, era, summary, description, history, inheritance,
+        public_record, cover_url, glyph, accent, tags, featured, status, view_count, created_at, updated_at
+    </sql>
+
+    <!-- 馆藏检索：只查上架数据；category / q / featured 三个条件按需拼接，不传则不限制 -->
+    <select id="search" resultType="HeritageItem">
+        SELECT <include refid="columns"/>
+        FROM heritage_item
+        WHERE status = 1
+        <if test="category != null and category != '' and category != '全部'">
+            AND category = #{category}
+        </if>
+        <if test="q != null and q != ''">
+            AND (
+                title LIKE CONCAT('%', #{q}, '%')
+                OR region LIKE CONCAT('%', #{q}, '%')
+                OR summary LIKE CONCAT('%', #{q}, '%')
+                OR tags LIKE CONCAT('%', #{q}, '%')
+            )
+        </if>
+        <if test="featured != null">
+            AND featured = #{featured}
+        </if>
+        ORDER BY featured DESC, created_at DESC
+    </select>
+
+    <select id="findAll" resultType="HeritageItem">
+        SELECT <include refid="columns"/>
+        FROM heritage_item
+        ORDER BY featured DESC, created_at DESC
+    </select>
+
+    <select id="findById" resultType="HeritageItem">
+        SELECT <include refid="columns"/>
+        FROM heritage_item
+        WHERE id = #{id}
+    </select>
+
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO heritage_item (
+            title, category, region, era, summary, description, history, inheritance,
+            cover_url, glyph, accent, tags, featured, status, view_count, created_at, updated_at
+        ) VALUES (
+            #{title}, #{category}, #{region}, #{era}, #{summary}, #{description}, #{history}, #{inheritance},
+            #{coverUrl}, #{glyph}, #{accent}, #{tags}, #{featured}, #{status}, 0, NOW(), NOW()
+        )
+    </insert>
+
+    <update id="update">
+        UPDATE heritage_item
+        SET title = #{title},
+            category = #{category},
+            region = #{region},
+            era = #{era},
+            summary = #{summary},
+            description = #{description},
+            history = #{history},
+            inheritance = #{inheritance},
+            cover_url = #{coverUrl},
+            glyph = #{glyph},
+            accent = #{accent},
+            tags = #{tags},
+            featured = #{featured},
+            status = #{status},
+            updated_at = NOW()
+        WHERE id = #{id}
+    </update>
+
+    <delete id="delete">
+        DELETE FROM heritage_item WHERE id = #{id}
+    </delete>
+
+    <update id="incrementView">
+        UPDATE heritage_item SET view_count = view_count + 1 WHERE id = #{id}
+    </update>
+
+    <select id="countActive" resultType="int">
+        SELECT COUNT(*) FROM heritage_item WHERE status = 1
+    </select>
+
+    <!-- 热门榜单：按浏览量 / 收藏数分别取前 N 名，只统计仍在上架的项目 -->
+    <select id="topViewed" resultType="HeritageItem">
+        SELECT <include refid="columns"/>
+        FROM heritage_item
+        WHERE status = 1
+        ORDER BY view_count DESC, featured DESC
+        LIMIT #{limit}
+    </select>
+
+    <select id="topFavorited" resultType="HeritageItem">
+        SELECT h.id, h.title, h.category, h.region, h.era, h.summary, h.description,
+               h.history, h.inheritance, h.public_record, h.cover_url, h.glyph, h.accent, h.tags,
+               h.featured, h.status, h.view_count, h.created_at, h.updated_at
+        FROM heritage_item h
+        LEFT JOIN favorite f ON f.heritage_id = h.id
+        WHERE h.status = 1
+        GROUP BY h.id, h.title, h.category, h.region, h.era, h.summary, h.description,
+                 h.history, h.inheritance, h.public_record, h.cover_url, h.glyph, h.accent, h.tags,
+                 h.featured, h.status, h.view_count, h.created_at, h.updated_at
+        ORDER BY COUNT(f.id) DESC, h.view_count DESC
+        LIMIT #{limit}
+    </select>
+</mapper>

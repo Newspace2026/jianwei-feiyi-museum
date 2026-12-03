@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.jianwei.feiyi.mapper.FavoriteMapper">
+
+    <select id="exists" resultType="int">
+        SELECT COUNT(*) FROM favorite
+        WHERE user_id = #{userId} AND heritage_id = #{heritageId}
+    </select>
+
+    <insert id="insert">
+        INSERT INTO favorite (user_id, heritage_id, created_at)
+        VALUES (#{userId}, #{heritageId}, NOW())
+    </insert>
+
+    <delete id="delete">
+        DELETE FROM favorite
+        WHERE user_id = #{userId} AND heritage_id = #{heritageId}
+    </delete>
+
+    <select id="findByUser" resultType="HeritageItem">
+        SELECT
+            h.id, h.title, h.category, h.region, h.era, h.summary, h.description,
+            h.history, h.inheritance, h.cover_url, h.glyph, h.accent, h.tags,
+            h.featured, h.status, h.view_count, h.created_at, h.updated_at
+        FROM favorite f
+        INNER JOIN heritage_item h ON h.id = f.heritage_id
+        WHERE f.user_id = #{userId} AND h.status = 1
+        ORDER BY f.created_at DESC
+    </select>
+
+    <select id="countByHeritage" resultType="int">
+        SELECT COUNT(*) FROM favorite WHERE heritage_id = #{heritageId}
+    </select>
+
+    <select id="countAll" resultType="int">
+        SELECT COUNT(*) FROM favorite
+    </select>
+</mapper>

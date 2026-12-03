@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.jianwei.feiyi.mapper.ViewLogMapper">
+
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO heritage_view_log (user_id, heritage_id, created_at)
+        VALUES (#{userId}, #{heritageId}, NOW())
+    </insert>
+
+    <!-- 同一档案只取最近一次，按时间倒序生成“最近浏览” -->
+    <select id="findRecentHeritageIds" resultType="long">
+        SELECT heritage_id
+        FROM heritage_view_log
+        WHERE user_id = #{userId}
+        GROUP BY heritage_id
+        ORDER BY MAX(created_at) DESC
+        LIMIT #{limit}
+    </select>
+
+    <select id="countByUser" resultType="int">
+        SELECT COUNT(DISTINCT heritage_id) FROM heritage_view_log WHERE user_id = #{userId}
+    </select>
+</mapper>

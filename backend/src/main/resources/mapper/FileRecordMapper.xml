@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.jianwei.feiyi.mapper.FileRecordMapper">
+
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO file_record (
+            original_name, stored_name, file_path, content_type, file_size, uploader_id, created_at
+        ) VALUES (
+            #{originalName}, #{storedName}, #{filePath}, #{contentType}, #{fileSize}, #{uploaderId}, NOW()
+        )
+    </insert>
+
+    <select id="findByStoredName" resultType="FileRecord">
+        SELECT id, original_name, stored_name, file_path, content_type, file_size, uploader_id, created_at
+        FROM file_record
+        WHERE stored_name = #{storedName}
+    </select>
+</mapper>

@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 650">
+  <defs>
+    <linearGradient id="b" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#efd6d0"/><stop offset=".55" stop-color="#c77d83"/><stop offset="1" stop-color="#713f49"/></linearGradient>
+    <radialGradient id="f"><stop stop-color="#fff2d6"/><stop offset=".5" stop-color="#e8ba7b"/><stop offset="1" stop-color="#b84e56"/></radialGradient>
+  </defs>
+  <rect width="900" height="650" fill="url(#b)"/>
+  <g fill="none" stroke="#fff2e4" stroke-opacity=".18">
+    <circle cx="450" cy="260" r="250"/><circle cx="450" cy="260" r="186"/><circle cx="450" cy="260" r="120"/>
+  </g>
+  <g transform="translate(450 260)">
+    <g id="flower">
+      <g transform="rotate(0) translate(0 -164)">
+        <circle cx="-27" cy="0" r="34" fill="url(#f)" opacity=".72"/>
+        <circle cx="27" cy="0" r="34" fill="url(#f)" opacity=".82"/>
+        <circle cx="0" cy="-29" r="30" fill="url(#f)" opacity=".88"/>
+        <circle cx="0" cy="0" r="18" fill="#f4dfad"/>
+      </g>
+    </g>
+    <use href="#flower" transform="rotate(45)"/>
+    <use href="#flower" transform="rotate(90)"/>
+    <use href="#flower" transform="rotate(135)"/>
+    <use href="#flower" transform="rotate(180)"/>
+    <use href="#flower" transform="rotate(225)"/>
+    <use href="#flower" transform="rotate(270)"/>
+    <use href="#flower" transform="rotate(315)"/>
+    <g transform="rotate(22.5)">
+      <g transform="translate(0 -120)">
+        <circle cx="-24" cy="0" r="29" fill="url(#f)" opacity=".55"/>
+        <circle cx="24" cy="0" r="29" fill="url(#f)" opacity=".7"/>
+        <circle cx="0" cy="-25" r="25" fill="url(#f)" opacity=".65"/>
+        <circle r="13" fill="#f7e8bc"/>
+      </g>
+    </g>
+    <circle r="44" fill="#6f4647" stroke="#f1d7b3" stroke-width="4"/>
+    <circle r="25" fill="none" stroke="#f1d7b3" stroke-opacity=".5"/>
+  </g>
+  <path d="M0 552c169-48 284-36 422 16 105 39 217 22 309-8 61-19 113-17 169 7v83H0Z" fill="#5b3540" fill-opacity=".38"/>
+  <text x="72" y="590" font-family="serif" font-size="28" fill="#fff2e4" fill-opacity=".58" letter-spacing="20">头上花园</text>
+</svg>

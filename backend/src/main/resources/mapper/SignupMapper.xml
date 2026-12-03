@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.jianwei.feiyi.mapper.SignupMapper">
+
+    <select id="exists" resultType="int">
+        SELECT COUNT(*) FROM activity_signup
+        WHERE activity_id = #{activityId} AND user_id = #{userId} AND status = 1
+    </select>
+
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO activity_signup (activity_id, user_id, status, created_at)
+        VALUES (#{activityId}, #{userId}, #{status}, NOW())
+    </insert>
+
+    <update id="updateStatus">
+        UPDATE activity_signup SET status = #{status}
+        WHERE activity_id = #{activityId} AND user_id = #{userId}
+    </update>
+
+    <select id="countActiveByActivity" resultType="int">
+        SELECT COUNT(*) FROM activity_signup
+        WHERE activity_id = #{activityId} AND status = 1
+    </select>
+
+    <sql id="viewColumns">
+        s.id, s.activity_id, s.user_id, u.username AS user_name, s.status, s.created_at,
+        a.title, a.activity_date, a.season, a.location, a.category
+    </sql>
+
+    <select id="findByUser" resultType="com.jianwei.feiyi.dto.SignupView">
+        SELECT <include refid="viewColumns"/>
+        FROM activity_signup s
+        INNER JOIN activity a ON a.id = s.activity_id
+        INNER JOIN sys_user u ON u.id = s.user_id
+        WHERE s.user_id = #{userId} AND s.status = 1
+        ORDER BY a.activity_date ASC
+    </select>
+
+    <select id="findAll" resultType="com.jianwei.feiyi.dto.SignupView">
+        SELECT <include refid="viewColumns"/>
+        FROM activity_signup s
+        INNER JOIN activity a ON a.id = s.activity_id
+        INNER JOIN sys_user u ON u.id = s.user_id
+        WHERE s.status = 1
+        ORDER BY s.created_at DESC
+        LIMIT 100
+    </select>
+
+    <select id="countByUser" resultType="int">
+        SELECT COUNT(*) FROM activity_signup WHERE user_id = #{userId} AND status = 1
+    </select>
+
+    <select id="countAll" resultType="int">
+        SELECT COUNT(*) FROM activity_signup WHERE status = 1
+    </select>
+</mapper>

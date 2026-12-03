@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 650">
+  <defs>
+    <linearGradient id="b" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#d9e3dc"/><stop offset=".55" stop-color="#9fb8ad"/><stop offset="1" stop-color="#587469"/></linearGradient>
+    <linearGradient id="v" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#eef3ef"/><stop offset=".45" stop-color="#fbfcf7"/><stop offset="1" stop-color="#b7ccc4"/></linearGradient>
+    <pattern id="cloud" width="120" height="90" patternUnits="userSpaceOnUse"><path d="M8 62c4-15 16-23 31-18 5-18 30-23 40-7 17-4 29 5 33 19-16 1-30 8-42 17-18 13-37 9-62-11Z" fill="none" stroke="#416b7c" stroke-opacity=".2"/></pattern>
+  </defs>
+  <rect width="900" height="650" fill="url(#b)"/>
+  <rect width="900" height="650" fill="url(#cloud)"/>
+  <circle cx="167" cy="125" r="180" fill="#f6f2e7" fill-opacity=".14"/>
+  <path d="M0 504c148-36 255-35 370 6 120 43 235 28 530-26v166H0Z" fill="#334f46" fill-opacity=".38"/>
+  <g transform="translate(445 325)">
+    <path d="M-128-249c20 45 30 93 30 144 0 91-45 143-79 206-27 49-21 134 45 164 88 40 184 28 254-16 63-40 54-115 24-164-48-79-103-131-103-225 0-42 8-80 21-109Z" fill="url(#v)" stroke="#eef7f3" stroke-opacity=".55" stroke-width="3"/>
+    <ellipse cy="-248" rx="70" ry="18" fill="#d9e8e1" stroke="#f8fbf7" stroke-opacity=".5"/>
+    <path d="M-153-19c32 39 74 50 122 24 33-18 62-16 92 7 35 27 71 34 116 12M-135 77c46-31 84-31 124-4 43 29 84 30 140 0" fill="none" stroke="#3f6f82" stroke-opacity=".58" stroke-width="6"/>
+    <g fill="#3f6f82" fill-opacity=".54">
+      <circle cx="-74" cy="-4" r="10"/><circle cx="-39" cy="-15" r="7"/><circle cx="1" cy="-2" r="9"/>
+      <circle cx="40" cy="-14" r="6"/><circle cx="75" cy="-1" r="8"/><circle cx="-85" cy="53" r="8"/><circle cx="90" cy="52" r="7"/>
+    </g>
+    <path d="M-60 107c32-12 63-12 95 0" stroke="#3f6f82" stroke-opacity=".3" fill="none"/>
+  </g>
+  <text x="68" y="590" font-family="serif" font-size="28" fill="#f5f4e9" fill-opacity=".56" letter-spacing="20">泥火成器</text>
+</svg>

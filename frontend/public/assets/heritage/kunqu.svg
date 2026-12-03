@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 650">
+  <defs>
+    <linearGradient id="b" x1="0" y1="0" x2=".9" y2="1"><stop stop-color="#182737"/><stop offset=".55" stop-color="#324a60"/><stop offset="1" stop-color="#111c2a"/></linearGradient>
+    <radialGradient id="m"><stop stop-color="#f3dfbd"/><stop offset="1" stop-color="#c49a63"/></radialGradient>
+    <pattern id="lace" width="34" height="34" patternUnits="userSpaceOnUse"><circle cx="17" cy="17" r="10" fill="none" stroke="#e8d8bd" stroke-opacity=".08"/><path d="M0 17h34M17 0v34" stroke="#e8d8bd" stroke-opacity=".04"/></pattern>
+  </defs>
+  <rect width="900" height="650" fill="url(#b)"/>
+  <rect width="900" height="650" fill="url(#lace)"/>
+  <circle cx="638" cy="217" r="145" fill="url(#m)" opacity=".86"/>
+  <path d="M-30 0c153 67 233 205 217 374-14 150-93 230-217 276Z" fill="#162a39" opacity=".75"/>
+  <path d="M930 0c-169 88-241 216-193 402 31 121 112 207 193 248Z" fill="#1a2c3b" opacity=".68"/>
+  <g transform="translate(240 366)" fill="none" stroke="#ead9bc" stroke-opacity=".8">
+    <path d="M0 68c102-77 238-77 340 0L170 250Z" stroke-width="2"/>
+    <path d="M35 85c84-52 186-52 270 0M88 125c61-24 117-24 173 0M170 250V43"/>
+    <path d="M91 154c5 45 27 74 79 96M248 154c-6 42-26 72-78 96"/>
+    <circle cx="170" cy="29" r="14"/>
+  </g>
+  <g fill="none" stroke="#d9c8ad" stroke-opacity=".28">
+    <path d="M59 552c81-73 171-86 263-37M541 500c116-25 213 19 293 63"/>
+    <path d="M97 91c68 45 101 103 104 175M786 63c-44 68-54 126-41 183"/>
+  </g>
+  <text x="68" y="590" font-family="serif" font-size="29" fill="#f1e4ce" fill-opacity=".46" letter-spacing="20">水磨一折</text>
+</svg>

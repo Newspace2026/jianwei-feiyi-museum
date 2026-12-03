@@ -1,0 +1,18 @@
+# 仅用于无 MySQL 时的本地自动化验收；正式运行请使用默认 application.yml。
+spring:
+  datasource:
+    url: jdbc:h2:mem:jianwei;MODE=MySQL;DATABASE_TO_LOWER=TRUE;DB_CLOSE_DELAY=-1
+    username: sa
+    password:
+    driver-class-name: org.h2.Driver
+  sql:
+    init:
+      mode: always
+
+mybatis:
+  configuration:
+    log-impl: org.apache.ibatis.logging.nologging.NoLoggingImpl
+
+logging:
+  level:
+    com.jianwei.feiyi.mapper: info

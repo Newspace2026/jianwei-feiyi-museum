@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.jianwei.feiyi.mapper.NoticeMapper">
+
+    <sql id="columns">
+        id, title, content, level, status, created_at
+    </sql>
+
+    <select id="findActive" resultType="Notice">
+        SELECT <include refid="columns"/>
+        FROM notice
+        WHERE status = 1
+        ORDER BY created_at DESC
+        LIMIT #{limit}
+    </select>
+
+    <select id="findAll" resultType="Notice">
+        SELECT <include refid="columns"/>
+        FROM notice
+        ORDER BY created_at DESC
+    </select>
+
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO notice (title, content, level, status, created_at)
+        VALUES (#{title}, #{content}, #{level}, #{status}, NOW())
+    </insert>
+
+    <update id="update">
+        UPDATE notice
+        SET title = #{title},
+            content = #{content},
+            level = #{level},
+            status = #{status}
+        WHERE id = #{id}
+    </update>
+
+    <delete id="delete">
+        DELETE FROM notice WHERE id = #{id}
+    </delete>
+
+    <select id="countActive" resultType="int">
+        SELECT COUNT(*) FROM notice WHERE status = 1
+    </select>
+</mapper>

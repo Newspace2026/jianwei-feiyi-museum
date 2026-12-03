@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.jianwei.feiyi.mapper.UserMapper">
+
+    <sql id="columns">
+        id, username, email, password_hash, role, status, created_at
+    </sql>
+
+    <select id="findByEmail" resultType="UserAccount">
+        SELECT <include refid="columns"/>
+        FROM sys_user
+        WHERE email = #{email}
+        LIMIT 1
+    </select>
+
+    <select id="findById" resultType="UserAccount">
+        SELECT <include refid="columns"/>
+        FROM sys_user
+        WHERE id = #{id}
+    </select>
+
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO sys_user (username, email, password_hash, role, status, created_at)
+        VALUES (#{username}, #{email}, #{passwordHash}, #{role}, #{status}, NOW())
+    </insert>
+
+    <select id="findAll" resultType="UserAccount">
+        SELECT <include refid="columns"/>
+        FROM sys_user
+        ORDER BY created_at DESC
+    </select>
+
+    <update id="updateStatus">
+        UPDATE sys_user
+        SET status = #{status}
+        WHERE id = #{id}
+    </update>
+
+    <update id="updateUsername">
+        UPDATE sys_user
+        SET username = #{username}
+        WHERE id = #{id}
+    </update>
+
+    <update id="updatePassword">
+        UPDATE sys_user
+        SET password_hash = #{passwordHash}
+        WHERE id = #{id}
+    </update>
+
+    <select id="countByRole" resultType="int">
+        SELECT COUNT(*)
+        FROM sys_user
+        WHERE role = #{role}
+    </select>
+</mapper>

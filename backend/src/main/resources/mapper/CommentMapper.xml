@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.jianwei.feiyi.mapper.CommentMapper">
+
+    <sql id="viewColumns">
+        c.id, c.heritage_id, h.title AS heritage_title, c.user_id, c.user_name,
+        c.content, c.status, c.created_at
+    </sql>
+
+    <select id="findByHeritage" resultType="com.jianwei.feiyi.dto.CommentView">
+        SELECT <include refid="viewColumns"/>
+        FROM comment c
+        INNER JOIN heritage_item h ON h.id = c.heritage_id
+        WHERE c.heritage_id = #{heritageId} AND c.status = 1
+        ORDER BY c.created_at DESC
+        LIMIT #{limit}
+    </select>
+
+    <select id="findAll" resultType="com.jianwei.feiyi.dto.CommentView">
+        SELECT <include refid="viewColumns"/>
+        FROM comment c
+        INNER JOIN heritage_item h ON h.id = c.heritage_id
+        ORDER BY c.created_at DESC
+        LIMIT 100
+    </select>
+
+    <select id="findById" resultType="com.jianwei.feiyi.dto.CommentView">
+        SELECT <include refid="viewColumns"/>
+        FROM comment c
+        INNER JOIN heritage_item h ON h.id = c.heritage_id
+        WHERE c.id = #{id}
+    </select>
+
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO comment (heritage_id, user_id, user_name, content, status, created_at)
+        VALUES (#{heritageId}, #{userId}, #{userName}, #{content}, #{status}, NOW())
+    </insert>
+
+    <delete id="delete">
+        DELETE FROM comment WHERE id = #{id}
+    </delete>
+
+    <update id="updateStatus">
+        UPDATE comment SET status = #{status} WHERE id = #{id}
+    </update>
+
+    <select id="countByUser" resultType="int">
+        SELECT COUNT(*) FROM comment WHERE user_id = #{userId}
+    </select>
+
+    <select id="countAll" resultType="int">
+        SELECT COUNT(*) FROM comment
+    </select>
+</mapper>

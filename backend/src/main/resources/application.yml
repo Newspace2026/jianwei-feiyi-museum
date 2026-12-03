@@ -1,0 +1,54 @@
+server:
+  port: ${SERVER_PORT:8080}
+  servlet:
+    session:
+      timeout: 7d
+      cookie:
+        http-only: true
+        same-site: lax
+        # 让浏览器把登录凭据保留 7 天，避免每次打开网站都要重新登录
+        max-age: 7d
+
+spring:
+  application:
+    name: jianwei-feiyi-museum
+  datasource:
+    # 数据库连接走环境变量：DB_URL / DB_USERNAME / DB_PASSWORD
+    # 没配就用本地 root，密码留空，按自己机器的账号改（README 里有说明）
+    url: ${DB_URL:jdbc:mysql://localhost:3306/jianwei_ich?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&createDatabaseIfNotExist=true}
+    username: ${DB_USERNAME:root}
+    password: ${DB_PASSWORD:}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  sql:
+    init:
+      # 每次启动执行建表与种子数据脚本（脚本本身是幂等的，不会重复插入已有数据）
+      mode: always
+      encoding: UTF-8
+      schema-locations: classpath:db/schema.sql
+      data-locations: classpath:db/data.sql
+  servlet:
+    multipart:
+      max-file-size: 5MB
+      max-request-size: 6MB
+  jackson:
+    default-property-inclusion: non_null
+    time-zone: Asia/Shanghai
+    date-format: yyyy-MM-dd HH:mm:ss
+
+mybatis:
+  mapper-locations: classpath:mapper/*.xml
+  type-aliases-package: com.jianwei.feiyi.entity
+  configuration:
+    map-underscore-to-camel-case: true
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+
+app:
+  upload-dir: ${UPLOAD_DIR:}
+  openai:
+    api-key: ${OPENAI_API_KEY:}
+    model: ${OPENAI_MODEL:gpt-4.1-mini}
+    base-url: ${OPENAI_BASE_URL:https://api.openai.com/v1}
+
+logging:
+  level:
+    com.jianwei.feiyi.mapper: debug
